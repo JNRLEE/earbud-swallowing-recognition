@@ -1,0 +1,22 @@
+# Versions used for the optional-feature and frozen-encoder validation.
+# Python 3.11; install into a separate environment. See docs/pretrained_models.md.
+# Torch and TorchAudio must use matching CPU or CUDA builds.
+numpy==2.2.6
+scipy==1.15.3
+scikit-learn==1.7.2
+joblib==1.6.0
+pandas==3.1.1
+torch==2.5.1
+torchaudio==2.5.1
+opensmile==2.6.0
+audinterface==1.4.0
+audobject==0.7.13
+audiofile==1.6.1
+panns-inference==0.1.1
+torchlibrosa==0.1.0
+librosa==0.11.0
+soundfile==0.14.0
+matplotlib==3.11.2
+PyYAML==6.0.4
+huggingface-hub==0.36.2
+einops==0.8.2

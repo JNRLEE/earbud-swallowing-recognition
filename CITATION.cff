@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this software, cite this record and the associated study."
 type: software
 title: "Earbud swallowing activity recognition"
-version: 0.1.0
+version: 0.2.0
 license: MIT
 repository-code: "https://github.com/JNRLEE/earbud-swallowing-recognition"
 authors:

@@ -7,6 +7,8 @@ from pathlib import Path, PurePosixPath, PureWindowsPath
 
 CLASS_LABELS = ("L", "LD", "NoM")
 REQUIRED_COLUMNS = ("recording_id", "participant_id", "audio_path", "label", "outer_fold")
+OPTIONAL_COLUMNS = ("randomization_index",)
+MAX_RANDOMIZATION_INDEX = (1 << 63) - 1
 
 
 class ManifestError(ValueError):
@@ -14,7 +16,7 @@ class ManifestError(ValueError):
 
 
 def validate_manifest_headers(headers: Sequence[str] | None) -> tuple[str, ...]:
-    """Require the five manifest columns, without duplicate or extra columns."""
+    """Require identity/fold columns and allow the perturbation index column."""
     if headers is None:
         raise ManifestError("The manifest must have a header row.")
     columns = tuple(headers)
@@ -23,7 +25,7 @@ def validate_manifest_headers(headers: Sequence[str] | None) -> tuple[str, ...]:
     if len(set(columns)) != len(columns):
         raise ManifestError("Duplicate column names are not allowed.")
     missing = set(REQUIRED_COLUMNS) - set(columns)
-    extra = set(columns) - set(REQUIRED_COLUMNS)
+    extra = set(columns) - set(REQUIRED_COLUMNS) - set(OPTIONAL_COLUMNS)
     if missing or extra:
         details = []
         if missing:
@@ -75,6 +77,7 @@ def validate_manifest_rows(
     normalized: list[dict[str, str | int]] = []
     recording_ids: set[str] = set()
     participant_folds: dict[str, int] = {}
+    randomization_indices: set[int] = set()
     for row_number, row in enumerate(rows, start=2):
         if not isinstance(row, Mapping):
             raise ManifestError(f"Row {row_number}: expected a mapping of column names to values.")
@@ -108,6 +111,16 @@ def validate_manifest_rows(
             raise ManifestError(f"Row {row_number}: the audio file does not exist under the data directory.")
         values["audio_path"] = str(PurePosixPath(audio_path.replace("\\", "/")))
         values["outer_fold"] = fold
+        if "randomization_index" in row:
+            raw_index = row["randomization_index"]
+            text_index = str(raw_index).strip()
+            if isinstance(raw_index, bool) or not text_index.isascii() or not text_index.isdecimal():
+                raise ManifestError(f"Row {row_number}: randomization_index must be a nonnegative integer.")
+            randomization_index = int(text_index)
+            if randomization_index > MAX_RANDOMIZATION_INDEX or randomization_index in randomization_indices:
+                raise ManifestError(f"Row {row_number}: randomization_index must be unique and fit a signed 64-bit integer.")
+            values["randomization_index"] = randomization_index
+            randomization_indices.add(randomization_index)
         recording_ids.add(recording_id)
         participant_folds[participant_id] = fold
         normalized.append(values)

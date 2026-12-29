@@ -4,7 +4,7 @@ The study evaluated recognition of three instructed-task classes from in-ear aud
 
 ## Audio and windows
 
-Recordings were sampled at 32 kHz with 16-bit resolution. The analyzed audio had been peak-normalized. Some recordings also underwent manual removal of noise segments; this preview takes prepared audio as input and does not reconstruct those manual edits.
+Recordings were sampled at 32 kHz with 16-bit resolution. The analyzed audio had been peak-normalized. Some recordings also underwent manual removal of noise segments; the loader takes prepared audio as input and does not reconstruct those manual edits.
 
 NoM recordings were standardized to a 15-s analysis window by center-cropping longer recordings or symmetrically zero-padding shorter recordings. Active-task recordings retained their prepared length. Inputs shorter than 4 s were repeated in the waveform domain and truncated to 4 s.
 
@@ -22,7 +22,13 @@ The study kept all recordings from one participant in the same outer fold. Five 
 
 Training used AdamW with learning rate 0.001, weight decay 0.0001, batch size 32, class-weighted cross-entropy, random gain of up to 6 dB, and time and frequency masking. Standardization statistics came only from the training partition of each fit.
 
-Confidence intervals used 2,000 participant-clustered bootstrap samples with seed 2042. Paired model comparisons reused participant resamples. Duration-controlled L-versus-LD analysis restricted evaluation to recordings between 13.13 and 26.27 s and excluded NoM.
+Confidence intervals used 2,000 participant-clustered bootstrap samples with seed 2042. Paired model comparisons reused participant resamples. Duration control uses the intersection of the full cohort's L and LD fifth-to-ninety-fifth percentile ranges, with unrounded cutoffs retained for subgroups and perturbations. The study interval was 13.13–26.27 s when rounded for reporting; NoM was excluded.
+
+## Reference models and perturbations
+
+The ten-feature matrix preserves the original model-column order, which matters for random feature sampling in tree models. Nested handcrafted models use grouped inner folds with seed 42 plus the outer-fold number and their original classifier grids. Duration sensitivity RF arms use their fixed settings. Generic feature and embedding comparisons use their separately specified seed 2042, inner grids, and recording-level validation scores. Window fits weight each window by the reciprocal of its recording's window count. Frozen embeddings are compared with window classifiers or recording mean/standard-deviation pooling.
+
+Perturbations retain the original deterministic per-recording seeds. White and pink noise are scaled against the analyzed segment's RMS without clipping. Rate perturbations use polyphase resampling; NoM is windowed after resampling. CNN rate inputs return to 32 kHz. Boundary tests modify active recordings and retain NoM. Matched training reuses the clean selected epochs or comparison parameters and does not introduce another search. The separate low-band/noise follow-up adds noise before resampling. Executable commands are in [Workflows](workflows.md).
 
 ## Analysis provenance
 
@@ -30,12 +36,12 @@ The front end, architecture, primary training settings, and model selection were
 
 Additional representation comparisons and acoustic perturbation analyses followed separately written protocols after the primary analysis. Error patterns, per-participant results, confidence thresholds, and calibration were exploratory analyses of saved out-of-fold predictions.
 
-The original primary-model checkpoints are unavailable. Later perturbation experiments used models retrained with the recorded epochs and seeds. These agreed with the original class predictions on 99.46% of recordings, but their macro F1 was 0.909 rather than 0.912. A retrained checkpoint should therefore be identified separately from the original model predictions. No checkpoints are included in this preview.
+The original primary-model checkpoints are unavailable. Later perturbation experiments used models retrained with the recorded epochs and seeds. These agreed with the original class predictions on 99.46% of recordings, but their macro F1 was 0.909 rather than 0.912. A retrained checkpoint should therefore be identified separately from the original model predictions. No clinical checkpoints are included in this repository.
 
 An exploratory whole-recording network changed its batching method after an aborted run in which one outer-test result had been seen. Its results were reported separately from the primary fixed-window analysis.
 
-## Scope of this preview
+## Software scope
 
-The software currently provides reusable signal-processing, network-definition, validation, and evaluation components. It does not yet run the complete training and supplementary analyses from the manuscript. The study settings in the configuration are supplied to document the intended analysis, not to imply that those workflows have been migrated.
+The software provides the fixed-window CNN training/evaluation workflow, handcrafted and generic comparison models, optional frozen encoders, and noise/rate/boundary experiments. Authorized data and original folds are required to rerun clinical analyses. The exploratory whole-recording network, clinical subgroup scripts, deployment benchmarks, and manuscript figure/table builders are outside these commands.
 
 The study recordings were supervised and acquired in a quiet room. Continuous home recordings, speech and coughing confounds, and clinical decision making were not validated. Unknown additive noise substantially reduced recognition performance. The code should not be used to diagnose swallowing disorders or infer exercise adherence from an unvalidated setting.

@@ -17,6 +17,12 @@ checkpoints/
 *.npy
 *.npz
 *.parquet
+*.csv
+*.joblib
+*.pickle
+*.pkl
+*.h5
+*.safetensors
 .env
 .env.*
 !.env.example
