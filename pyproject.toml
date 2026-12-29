@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "earbud-swallowing-recognition"
+version = "0.1.0"
+description = "Signal processing and evaluation tools for an in-ear swallowing study"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "numpy>=2.2,<3",
+  "scipy>=1.15,<2",
+  "scikit-learn>=1.7,<2",
+]
+
+[project.optional-dependencies]
+cnn = ["torch>=2.5,<2.6"]
+
+[project.scripts]
+earbud-swallowing = "earbud_swallowing.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

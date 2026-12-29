@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use this software, cite this record and the associated study."
+type: software
+title: "Earbud swallowing activity recognition"
+version: 0.1.0
+authors:
+  - family-names: Lee
+    given-names: Yu-Chuan
+    orcid: "https://orcid.org/0009-0004-2296-4166"
+  - family-names: Lin
+    given-names: Yu-Hua
+  - family-names: Chen
+    given-names: Jia-Wei
+    orcid: "https://orcid.org/0009-0008-5691-0181"
+  - family-names: Lai
+    given-names: Ying-Hui
+    orcid: "https://orcid.org/0000-0003-4120-7289"
+  - family-names: Tai
+    given-names: Shyh-Kuan
+    orcid: "https://orcid.org/0000-0001-5644-3589"
+abstract: >-
+  Signal-processing, convolutional-network, and evaluation components for
+  recognizing swallowing-related activity from recordings captured by the
+  internal microphone of a commercial earbud. Clinical data and trained
+  weights are not included.
+keywords:
+  - swallowing
+  - earbud
+  - acoustic sensing
+  - subject-independent evaluation
