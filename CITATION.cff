@@ -3,6 +3,8 @@ message: "If you use this software, cite this record and the associated study."
 type: software
 title: "Earbud swallowing activity recognition"
 version: 0.1.0
+license: MIT
+repository-code: "https://github.com/JNRLEE/earbud-swallowing-recognition"
 authors:
   - family-names: Lee
     given-names: Yu-Chuan

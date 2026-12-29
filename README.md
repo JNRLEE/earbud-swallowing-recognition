@@ -42,4 +42,4 @@ The primary model reads 4-s log-mel windows and averages window probabilities fo
 
 Citation metadata are provided in [CITATION.cff](CITATION.cff). The associated manuscript is not yet published.
 
-The license for public distribution has not been selected. This is a private preview, not an open-source release. Dependencies and external models retain their own terms; see [third-party notices](THIRD_PARTY_NOTICES.md).
+The original study code is licensed under the [MIT License](LICENSE). The repository remains a private preview while the remaining study workflows are prepared for release. Dependencies and external models retain their own terms; see [third-party notices](THIRD_PARTY_NOTICES.md).

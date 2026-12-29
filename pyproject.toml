@@ -7,6 +7,7 @@ name = "earbud-swallowing-recognition"
 version = "0.1.0"
 description = "Signal processing and evaluation tools for an in-ear swallowing study"
 readme = "README.md"
+license = {file = "LICENSE"}
 requires-python = ">=3.10"
 dependencies = [
   "numpy>=2.2,<3",
@@ -19,6 +20,9 @@ cnn = ["torch>=2.5,<2.6"]
 
 [project.scripts]
 earbud-swallowing = "earbud_swallowing.cli:main"
+
+[project.urls]
+Repository = "https://github.com/JNRLEE/earbud-swallowing-recognition"
 
 [tool.setuptools.packages.find]
 where = ["src"]

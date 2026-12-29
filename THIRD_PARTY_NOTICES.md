@@ -1,6 +1,6 @@
 # Third-party software and models
 
-This preview contains no bundled third-party source code, model weights, or clinical data. Installed dependencies remain subject to their respective licenses. The license for the study code has not yet been selected for public distribution.
+The original study code is covered by the [MIT License](LICENSE). This preview contains no bundled third-party source code, model weights, or clinical data. Installed dependencies remain subject to their respective licenses; the study code's license does not relicense those dependencies or external models.
 
 ## Dependencies used by the preview
 
